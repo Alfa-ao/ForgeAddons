@@ -1,0 +1,140 @@
+/* фон: свечения, угли, зерно */
+.bgfx{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.glow{position:absolute; border-radius:50%}
+.g1{width:62vw;height:62vw;top:-24vw;left:-18vw;background:radial-gradient(circle,rgba(255,122,47,.11),transparent 62%);animation:drift 26s ease-in-out infinite alternate}
+.g2{width:56vw;height:56vw;bottom:-26vw;right:-16vw;background:radial-gradient(circle,rgba(76,141,255,.10),transparent 62%);animation:drift 32s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(50px,36px)}}
+.embers span{
+    position:absolute; bottom:-12px; border-radius:50%; opacity:0;
+    background:radial-gradient(circle,#ffb347,#ff7a2f 60%,transparent);
+    filter:blur(.4px); animation:rise linear infinite;
+}
+@keyframes rise{
+    0%{transform:translate(0,0);opacity:0}
+    8%{opacity:.65}
+    90%{opacity:.12}
+    100%{transform:translate(var(--sway),-108vh);opacity:0}
+}
+.grain{
+    position:fixed; inset:0; z-index:90; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* каркас приложения */
+#app{position:relative; z-index:1; display:grid; grid-template-rows:64px minmax(0,1fr) 34px; height:100vh; height:100dvh}
+.topbar{
+    display:grid; grid-template-columns:1fr minmax(0,640px) 1fr; align-items:center; gap:16px;
+    padding:0 8px 0 16px; position:relative; z-index:20; user-select:none;
+    background:linear-gradient(180deg,#151a22,#10141b); border-bottom:1px solid var(--line);
+}
+.tb-drag{height:100%; min-width:0}
+.tb-right{display:flex; align-items:center; justify-content:flex-end; gap:8px; height:100%}
+.tb-sep{width:1px; height:22px; background:var(--line); flex:none; margin:0 2px}
+.top-actions{display:flex; align-items:center; gap:8px}
+
+.search{
+    width:100%; max-width:640px; display:flex; align-items:center; gap:9px;
+    height:40px; padding:0 12px; background:#0d1117; border:1px solid var(--line); border-radius:12px;
+    color:var(--tx3); transition:border-color .2s, box-shadow .2s; min-width:0;
+}
+.search:focus-within{border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-soft); color:var(--acc)}
+.search input{flex:1; min-width:0; background:none; border:0; outline:0; color:var(--tx); font:inherit; font-size:13.5px}
+.search input::placeholder{color:var(--tx3)}
+.search kbd{border:1px solid var(--line); border-radius:6px; padding:2px 7px; font-family:var(--font-mono); font-size:11px; color:var(--tx3)}
+.search-clear{display:none; background:none; border:0; color:var(--tx3); cursor:pointer; padding:2px}
+.search-clear:hover{color:var(--red)}
+.search-clear.show{display:grid}
+
+.icon-btn{
+    width:38px;height:38px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
+    background:none; border:1px solid transparent; color:var(--tx2); transition:.15s;
+}
+.icon-btn:hover{background:var(--sur2); color:var(--tx); border-color:var(--line)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn:disabled{opacity:.45; cursor:not-allowed}
+.icon-btn:disabled:hover{background:none; border-color:transparent; color:var(--tx2)}
+.icon-btn.busy svg{animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.avatar{
+    position:relative; width:38px;height:38px; border-radius:50%; cursor:pointer;
+    background:linear-gradient(135deg,#2a3442,#1a212c); 
+    padding-inline: 1px;
+    border:1px solid var(--line2);
+    display:grid; place-items:center; color:var(--tx2); transition:.15s;
+    /* overflow:hidden; */
+}
+.avatar:hover{border-color:var(--acc); color:var(--tx)}
+.avatar img{
+    width:100%; height:100%; object-fit:cover; display:block;
+}
+.presence{position:absolute; right:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; background:var(--green2); border:2px solid #10141b}
+
+/* кнопки окна */
+.win-group{display:flex; align-items:center; gap:4px}
+.win-btn{
+    width:38px;height:38px; border-radius:10px; display:grid; place-items:center; cursor:pointer;
+    background:none; border:1px solid transparent; color:var(--tx2); transition:.15s;
+}
+.win-btn:hover{background:var(--sur2); color:var(--tx); border-color:var(--line)}
+.win-btn:active{transform:scale(.94)}
+.win-btn.close:hover{background:rgba(229,72,77,.18); border-color:rgba(229,72,77,.45); color:#ff9a9e}
+
+.mid{display:grid; grid-template-columns:268px minmax(0,1fr); min-height:0}
+.sidebar{
+    overflow-y:auto; padding:14px 10px; display:flex; flex-direction:column; gap:3px;
+    background:linear-gradient(180deg,#12161d,#0e1116); border-right:1px solid var(--line);
+}
+.nav-sec-label{font-size:10px; letter-spacing:1.6px; text-transform:uppercase; color:var(--tx3); margin:14px 10px 6px; font-weight:700}
+.nav-sec-label:first-child{margin-top:2px}
+.nav-item{
+    position:relative; display:flex; align-items:center; gap:10px; width:100%;
+    padding:10px 12px; border-radius:10px; border:1px solid transparent; background:none;
+    color:var(--tx2); font-size:13.5px; font-weight:600; cursor:pointer; text-align:left; transition:.15s; overflow:hidden;
+}
+.nav-item span{flex:1; min-width:0}
+.nav-item:hover{background:#161c26; color:var(--tx)}
+.nav-item.on{background:linear-gradient(90deg,var(--acc-soft),transparent 75%); color:var(--tx); border-color:rgba(255,255,255,.05)}
+.nav-item.on::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--acc),transparent 85%)}
+.nav-item.on > .ic{color:var(--acc)}
+.nav-count{
+    flex:none!important; font-family:var(--font-mono); font-size:11px; padding:2px 8px;
+    border-radius:999px; background:#0d1117; border:1px solid var(--line); color:var(--tx2);
+}
+.nav-count.hot{color:#ffd27a; border-color:rgba(245,184,61,.45); background:rgba(245,184,61,.1); animation:hotPulse 2.4s ease-in-out infinite}
+@keyframes hotPulse{50%{box-shadow:0 0 10px rgba(245,184,61,.35)}}
+
+.main{overflow-y:auto; min-width:0; position:relative}
+.content-head{
+    position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:16px;
+    padding:18px 24px 12px;
+    background:linear-gradient(180deg,rgba(11,13,17,.94),rgba(11,13,17,.8) 70%,rgba(11,13,17,0));
+    backdrop-filter:blur(8px);
+}
+.content-head h2{margin:0; font-size:20px; /* font-weight:800; */ letter-spacing:.2px}
+.list{display:flex; flex-direction:column; gap:16px; padding:14px 24px 30px}
+.empty{
+    padding:48px 20px; text-align:center; color:var(--tx2);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:calc(100vh - 200px); min-height:calc(100dvh - 200px);
+}
+.list.grid .empty{grid-column:1 / -1; width:100%}
+.empty-ic{width:76px;height:76px; margin:0 auto 16px; border-radius:50%; display:grid; place-items:center; background:var(--sur); border:1px solid var(--line); color:var(--acc)}
+.empty h3{margin:0 0 6px; font-size:18px; color:var(--tx)}
+.empty p{margin:0 auto 16px; font-size:13px; max-width:420px}
+
+/* статус-бар */
+.statusbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 14px;
+    font-size:12px; color:var(--tx2); background:#0d1015; border-top:1px solid var(--line); position:relative; z-index:20;
+}
+.statusbar > div{display:flex; align-items:center; gap:8px; min-width:0; white-space:nowrap}
+.st-center{flex:1; justify-content:center; overflow:hidden; text-overflow:ellipsis}
+.st-center span{overflow:hidden; text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.ok{background:var(--green2); box-shadow:0 0 8px rgba(63,214,143,.6); animation:pulseDot 2.4s infinite}
+.dot.busy{background:var(--amber); box-shadow:0 0 8px rgba(245,184,61,.6); animation:pulseDot 1s infinite}
+.dot.idle{background:var(--tx3)}
+@keyframes pulseDot{50%{opacity:.5}}
+.spin-wrap{display:grid; color:var(--acc)}
+.spin-wrap svg{animation:rot 1s linear infinite}
+.ok-ic{display:grid; color:var(--green2)}

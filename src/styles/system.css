@@ -1,0 +1,43 @@
+/* журнал и обновление приложения */
+.log-tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.log-seg{display:flex; border:1px solid var(--line); border-radius:9px; overflow:hidden}
+.log-seg button{
+    height:30px; padding:0 12px; background:none; border:0; color:var(--tx3);
+    font-size:11.5px; font-weight:700; cursor:pointer; transition:.15s;
+}
+.log-seg button:hover{color:var(--tx)}
+.log-seg button.on{background:var(--sur2); color:var(--acc)}
+.log-list{
+    display:flex; flex-direction:column; gap:4px; max-height:52vh; overflow-y:auto;
+    padding:8px; background:#0b0f15; border:1px solid var(--line); border-radius:11px;
+}
+.log-row{
+    display:grid; grid-template-columns:150px 62px 92px minmax(0,1fr); gap:8px; align-items:baseline;
+    padding:5px 7px; border-radius:7px; font-family:var(--font-mono); font-size:11px;
+}
+.log-row:hover{background:#111620}
+.log-time{color:var(--tx3)}
+.log-level{font-weight:700; text-transform:uppercase; font-size:10px}
+.log-row.info .log-level{color:var(--blue)}
+.log-row.warn .log-level{color:var(--amber)}
+.log-row.error .log-level{color:#ff9a9e}
+.log-scope{color:var(--acc2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.log-msg{color:var(--tx2); word-break:break-word}
+.log-empty{padding:26px; text-align:center; color:var(--tx3); font-size:12.5px}
+
+.upd-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.upd-ver{
+    display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px;
+    background:#0d1117; border:1px solid var(--line); font-family:var(--font-mono); font-size:12.5px;
+}
+.upd-ver b{color:var(--acc2)}
+.upd-ver.old b{color:var(--tx2)}
+.upd-bar{position:relative; height:10px; border-radius:5px; overflow:hidden; background:#0d1117; border:1px solid var(--line)}
+.upd-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .2s}
+.upd-stat{display:flex; justify-content:space-between; font-size:11.5px; color:var(--tx3)}
+.upd-notes{
+    max-height:34vh; overflow-y:auto; padding:12px; border-radius:11px;
+    background:#0b0f15; border:1px solid var(--line);
+}
+.diag-row{display:flex; gap:8px; flex-wrap:wrap}
+.diag-row .btn{flex:1 1 150px}

@@ -1,0 +1,33 @@
+{
+    "name": "ForgeAddons",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "typecheck": "vue-tsc --noEmit",
+        "build": "vue-tsc --noEmit && vite build",
+        "preview": "vite preview",
+        "icon": "node scripts/make-icon.mjs && tauri icon assets/icon-1024.png",
+        "app:dev": "tauri dev",
+        "app:build": "tauri build",
+        "release": "npm run icon && npm run app:build",
+        "clean": "rimraf node_modules dist src-tauri/icons src-tauri/target src-tauri/gen/schemas"
+    },
+    "dependencies": {
+        "@tauri-apps/api": "^2",
+        "@tauri-apps/plugin-dialog": "^2",
+        "pinia": "^3.0.0",
+        "vue": "^3.5.0"
+    },
+    "devDependencies": {
+        "@tauri-apps/cli": "^2",
+        "@types/node": "^26.0.0",
+        "@vitejs/plugin-vue": "^6.0.0",
+        "typescript": "~5.9.3",
+        "vite": "^8.0.0",
+        "vue-tsc": "^3.4.5",
+        "esbuild": "^0.28.2",
+        "rimraf": "^6.0.1"
+    }
+}

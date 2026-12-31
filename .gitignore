@@ -1,0 +1,10 @@
+HELPERS
+node_modules
+dist
+src-tauri/icons
+src-tauri/target
+src-tauri/gen/schemas
+*.local
+*.cmd
+*.ps1
+*.txt
