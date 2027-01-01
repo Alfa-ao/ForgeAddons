@@ -10,7 +10,7 @@ ForgeAddons - лаунчер аддонов. Каталог, установка 
   <img src="https://img.shields.io/badge/Rust-1.100+-orange?logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri" alt="Tauri">
   <img src="https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vue.js" alt="Vue">
-  <img src="https://img.shields.io/github/downloads/Alfa-ao/ForgeAddons/total?label=Загрузки" alt="Downloads">
+  <img src="https://img.shields.io/github/downloads/Alfa-ao/ForgeAddons/total" alt="Downloads">
 </p>
 
 - Не имеет каких-либо отслеживающих трекеров, серверов для хранения информации.
