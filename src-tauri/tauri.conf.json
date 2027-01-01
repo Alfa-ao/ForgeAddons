@@ -42,6 +42,7 @@
         "publisher": "Alfa-ao",
         "homepage": "https://github.com/Alfa-ao/ForgeAddons",
         "copyright": "© Alfa-ao",
+        "resources": [ "../LICENSE" ],
         "shortDescription": "Лаунчер аддонов Allods Online",
         "longDescription": "ForgeAddons — каталог, установка и обновление аддонов Allods Online из репозиториев GitHub с общими версионными зависимостями.",
         "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],

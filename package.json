@@ -8,7 +8,7 @@
         "typecheck": "vue-tsc --noEmit",
         "build": "vue-tsc --noEmit && vite build",
         "preview": "vite preview",
-        "icon": "node scripts/make-icon.mjs && tauri icon assets/icon-1024.png",
+        "icon": "node scripts/make-ico.mjs && npx tauri icon src-tauri/icons/icon.ico",
         "app:dev": "tauri dev",
         "app:build": "tauri build",
         "release": "npm run icon && npm run app:build",
@@ -24,10 +24,11 @@
         "@tauri-apps/cli": "^2",
         "@types/node": "^26.0.0",
         "@vitejs/plugin-vue": "^6.0.0",
+        "esbuild": "^0.28.2",
+        "rimraf": "^6.0.1",
+        "sharp": "^0.35.6",
         "typescript": "~5.9.3",
         "vite": "^8.0.0",
-        "vue-tsc": "^3.4.5",
-        "esbuild": "^0.28.2",
-        "rimraf": "^6.0.1"
+        "vue-tsc": "^3.4.5"
     }
 }
