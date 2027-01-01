@@ -3,7 +3,7 @@
 ForgeAddons - лаунчер аддонов. Каталог, установка и обновление дополнений для Allods Online из репозиториев GitHub с общими версионными зависимостями.
 
 <p align="center">
-  <img src="image_logo.png">
+  <img src="intro.webp">
 </p>
 
 <p align="center">
